@@ -1,10 +1,27 @@
-﻿# Shader Sketchbook
+# Shader Sketchbook
 
-Shader Sketchbook is a small C++ and OpenGL project for signed-distance field
-scenes.
+Explore signed-distance fields in five interactive GLSL lessons. Switch between scenes in the OpenGL viewer or use the CPU renderer to produce repeatable reference images.
 
-It shows shader math as a live image. It also captures the same scene with a
-deterministic CPU renderer.
+[Development plan and acceptance checks](DIRECTION.md)
+
+## Setup
+
+The interactive demo targets Windows with a desktop OpenGL driver.
+
+Run these commands from the repository root.
+
+```powershell
+cmake -S . -B build-vs -G "Visual Studio 17 2022" -A x64
+cmake --build build-vs --config Release --parallel
+ctest --test-dir build-vs -C Release --output-on-failure
+.\build-vs\Release\shader_sketchbook.exe
+```
+
+The project has no third-party runtime dependency.
+
+The test targets also build on Linux and macOS.
+
+Non-Windows builds provide the portable tests and a short platform notice.
 
 ## Features
 
@@ -52,25 +69,6 @@ Portable SDF core
 | GLSL lessons | `shaders/lessons/` | Focused fragment shaders for each exercise |
 | Fixtures | `tests/fixtures/` | Committed visual regression capture |
 
-## Setup
-
-The interactive demo targets Windows with a desktop OpenGL driver.
-
-Run these commands from the repository root.
-
-```powershell
-cmake -S . -B build-vs -G "Visual Studio 17 2022" -A x64
-cmake --build build-vs --config Release --parallel
-ctest --test-dir build-vs -C Release --output-on-failure
-.\build-vs\Release\shader_sketchbook.exe
-```
-
-The project has no third-party runtime dependency.
-
-The test targets also build on Linux and macOS.
-
-Non-Windows builds provide the portable tests and a short platform notice.
-
 ## Controls
 
 | Key | Change |
@@ -115,8 +113,6 @@ The fixture test fails when the render exceeds its cross-platform tolerance.
 Run all registered tests with `ctest --test-dir build-vs -C Release --output-on-failure`.
 
 CI builds on Windows and Ubuntu.
-
-Current status: three deterministic tests pass locally with Visual Studio 2019 and CMake 4.3.1.
 
 ## Limitations
 
